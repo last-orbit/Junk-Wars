@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./images/Ships/Spaceship02.png" sizes="32x32" type="image/png" >
+    <title>Colony Wars</title>
+    <link rel="stylesheet" href="./Styles/styles.css">
+</head>
+<body>
+    <section id="game-intro">
+
+        <h1>Space Wars</h1>
+        <section id="game-text"  style="display: none;">
+            <p>You find yourself on the bizarre, misty planet of Barfnarf, where colors shift in the air, and strange plants hum with
+            an otherworldly tune. You've been tasked with finding Princess Zephyrine, who has mysteriously left her castle. Some say
+            she’s been abducted, others whisper she’s on a secret mission, and the rest think she's simply tired of royal life. <br>
+
+ Barfnarf is filled
+            with ancient ruins, elusive creatures, and peculiar denizens—each with their own knowledge of the princess's
+            disappearance.
+            You must find her to prevent the space wars and the  oncoming darkness that would consume the universe. <br>
+             If you perish, don't worry we have better choices to accomplish the mission. <br>
+            <span> Insert Coins Below!!</span>
+        </p>
+        </section>
+        <p>A retro game that doesn't actually take place in space.</p>
+        <p>Now</p>
+        <p>---Choose your Player---</p>
+        <section id="players">
+            <button class="player" id="player1">
+                <img src="images/Ships/Spaceship01.png" alt="Player 1" class="player-img">
+                <p>Player 1</p>
+            </button>
+            <button class="player" id="player2">
+                <img src="images/Ships/Spaceship02.png" alt="Player 2" class="player-img">
+                <p>Player 2</p>
+            </button>
+        </section>
+        <button id="start-button" class="button">Start Game</button>
+        <p id="coins">Insert Coins!!</p>
+        <button id="audio-symbol"></button>
+    </section>
+    <section id="game-container">
+        <div id="stat-info"><!-- has the high score and lives counter-->
+            <p >Score: <span id="Score">0</span></p>
+            <p >Lives: <span id="lives">3</span></p>
+        </div>
+        <!-- <div id="banner-text" >
+            <p>Hold Over Text</p>
+        </div> -->
+        <div id="game-screen"></div><!-- has the game screen-->
+        <div id="ctrl-info" class="key-info"><!-- has the controls? -->
+            <p >Use <span id="space-bar"></span> to shoot</p>
+            <p>Use <span id="left-ctrl"></span> to go left</p>
+            <p>Use <span id="right-ctrl"></span> to go right </p>
+            <p>Use <span id="up-ctrl"></span> to go up</p>
+            <p>Use <span id="down-ctrl"></span> to go down</p>
+
+        </div>
+    </section>
+    <section id="game-end" style="display: none;">
+                <h1 id="game-end-h1">Game Over!!</h1>
+                <div class="end-scores">
+<p>Your Score: <span id="final-score">0</span></p>
+<!-- <p>High Score:</p> -->
+                </div>
+<p id="game-end-p">You lost and the universe has plunge into darkness</p>
+                <button id="restart-button" class="button">Play Again</button>
+    </section>
+    <script type="text/javascript" src="Js/projectile.js"></script>
+    <script type="text/javascript" src="Js/obstacles.js"></script>
+    <script type="text/javascript" src="Js/player.js"></script>
+    <script type="text/javascript" src="./Js/game.js"></script>
+    <script type="text/javascript" src="./Js/script.js"></script>
+</body>
+
+</html>
