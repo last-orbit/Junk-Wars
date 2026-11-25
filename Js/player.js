@@ -1,7 +1,7 @@
 class Player {
   constructor(top, left, playerImage) {
     // maybe vehicletype
-    this.gameScreen = document.getElementById('game-screen');
+    this.gameScreen = document.getElementById("game-screen");
     this.top = top;
     this.left = left;
     this.width = 70;
@@ -9,11 +9,11 @@ class Player {
     this.directionX = 0;
     this.directionY = 0;
     //Adds ship
-    this.element = document.createElement('img');
+    this.element = document.createElement("img");
     this.element.src = playerImage;
-        this.element.style.transform = 'rotate(90deg)';
+    this.element.style.transform = "rotate(90deg)";
 
-    this.element.style.position = 'absolute';
+    this.element.style.position = "absolute";
     this.element.style.height = `${this.height}px`;
     this.element.style.width = `${this.width}px`;
     this.element.style.top = `${this.top}px`;
@@ -37,7 +37,7 @@ class Player {
       this.top = 0;
     }
     //this keeps the player from going to far down
-    if (this.top + this.height > 620  ) {
+    if (this.top + this.height > 620) {
       this.top = 615 - this.height;
     }
     this.updatePosition();

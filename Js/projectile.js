@@ -1,23 +1,23 @@
 class Projectile {
   constructor(positionX, positionY) {
-    this.gameScreen = document.getElementById('game-screen');
+    this.gameScreen = document.getElementById("game-screen");
     this.left = positionX;
     this.top = positionY;
     this.damage = 10;
     this.width = 75;
     this.height = 100;
     //this is creating the player and adding them to the screen
-    this.element = document.createElement('img');
+    this.element = document.createElement("img");
     this.proImg = [
-      'images/Weapons/row-1-column-1.png',
-      'images/Weapons/row-1-column-2.png',
-      'images/Weapons/row-1-column-3.png',
-      'images/Weapons/row-1-column-4.png',
+      "assets/Weapons/row-1-column-1.png",
+      "assets/Weapons/row-1-column-2.png",
+      "assets/Weapons/row-1-column-3.png",
+      "assets/Weapons/row-1-column-4.png",
     ];
     this.proImgIndex = 0;
-    this.element.style.transform = 'rotate(90deg)';
+    this.element.style.transform = "rotate(90deg)";
     this.element.src = this.proImg[this.proImgIndex];
-    this.element.style.position = 'absolute';
+    this.element.style.position = "absolute";
     this.element.style.height = `${this.height}px`;
     this.element.style.width = `${this.width}px`;
     this.element.style.top = `${this.top}px`;
