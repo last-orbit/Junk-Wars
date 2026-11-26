@@ -1,3 +1,6 @@
+import Game from "./game.js";
+import Projectile from "./projectile.js";
+
 window.onload = function () {
   const startButton = document.getElementById("start-button");
   const restartButton = document.getElementById("restart-button");
@@ -106,6 +109,7 @@ window.onload = function () {
   });
 
   function startGame() {
+    let playerImage
     console.log("start game");
     if (player1.classList.contains("selected")) {
       playerImage = "assets/Ships/Spaceship01.png";
@@ -114,7 +118,7 @@ window.onload = function () {
     } else {
       playerImage = "assets/Ships/Spaceship01.png";
     }
-    myGame = new Game();
+    myGame = new Game(playerImage);
     myGame.start(); // added
   }
 };

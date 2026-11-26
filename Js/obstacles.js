@@ -27,3 +27,5 @@ class Obstacles {
     this.element.style.left = `${this.left}px`;
   }
 }
+
+export default Obstacles;

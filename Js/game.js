@@ -1,5 +1,10 @@
+import Player from "./player.js";
+import Obstacles from "./obstacles.js";
+// import Projectile from "./projectile.js";
+import { didCollide } from "./utils.js/collision.js";
+
 class Game {
-  constructor() {
+  constructor(playerImage) {
     // variables
     this.startScreen = document.getElementById("game-intro");
     this.gameContainer = document.getElementById("game-container");
@@ -80,26 +85,31 @@ class Game {
     //this calls the move method from the Player class
     this.player.move();
     // this.enemy.move();
-    this.obstacle.forEach((oneObstacle, index) => {
-      oneObstacle.move();
+    for (let i = this.obstacle.length - 1; i >= 0; i--) {
+      const obstacle = this.obstacle[i];
+      // console.log("Here is the", obstacle);
+      obstacle.move();
+      // console.log("Obstacle left:", obstacle.left);  
+      this.handlePlayerCollision(obstacle, i);
+      this.checkObstacleBoundary(obstacle, i);
       // oneObstacle.spin();
-    this.handlePlayerCollision(oneObstacle, index);
-  });
-}
-  removeObstacle(oneObstacle,index) {
-    if (oneObstacle.left < -50) {
-      //splice removes object from the array
-      this.obstacle.splice(index, 1);
-      //.remove method removes the ship the game screen
-      oneObstacle.element.remove();
-      //increase the score when the ship passes
-      // this.score++;
-      //update the DOM to have the new score
-      this.scoreElement.innerText = this.score;
     }
-  };
+  }
 
-  removeProjectile(){
+  removeObstacle(oneObstacle, index) {
+    console.log("Removing obstacle at index:", index);
+    this.obstacle.splice(index, 1);
+    oneObstacle.element.remove();
+    console.log("Remaining obstacles:", this.obstacle.length);
+  }
+
+  checkObstacleBoundary(oneObstacle, index) {
+    if (oneObstacle.left < -50) {
+      this.removeObstacle(oneObstacle, index);
+    }
+  }
+
+  removeProjectile(oneProjectile, projectileIndex) {
     if (oneProjectile.left > 1500) {
       console.log("Projectile removed due to boundary condition");
       this.projectiles.splice(projectileIndex, 1);
@@ -107,7 +117,7 @@ class Game {
     }
   }
 
-  updateLives(){
+  updateLives() {
     //play the hit sound
     this.hitSound.play();
     //subtract a life
@@ -120,7 +130,7 @@ class Game {
     this.livesElement.innerText = this.lives;
   }
 
-  checkGameOver(){
+  checkGameOver() {
     if (this.lives === 0) {
       this.isGameOver = true;
     }
@@ -147,15 +157,13 @@ class Game {
   //       //remove the red car from the DOM
   //       oneObstacle.element.remove();
   //     }
-  //     
-
   //     });
-  
-  handlePlayerCollision(obstacle, index){
-    if (this.player.didCollide(obstacle)){
-      this.updateLives()
-      this.removeObstacle(obstacle,index);
-      this.checkGameOver(); 
+
+  handlePlayerCollision(obstacle, index) {
+    if (didCollide(this.player.element, obstacle.element)) {
+      this.updateLives(); //done
+      this.removeObstacle(obstacle, index); //done
+      this.checkGameOver(); //done
     }
   }
 
@@ -199,3 +207,5 @@ class Game {
     finalScoreElement.innerText = this.score;
   }
 }
+
+export default Game;

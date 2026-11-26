@@ -33,21 +33,17 @@ class Projectile {
   updatePosition() {
     this.element.style.left = `${this.left}px`;
   }
-  didCollide(obstacle) {
-    const playerRect = this.element.getBoundingClientRect();
-    const obstacleRect = obstacle.element.getBoundingClientRect();
+  // didCollide(obstacle) {
+  //   const playerRect = this.element.getBoundingClientRect();
+  //   const obstacleRect = obstacle.element.getBoundingClientRect();
 
-    if (
-      playerRect.left < obstacleRect.right &&
-      playerRect.right > obstacleRect.left &&
-      playerRect.top < obstacleRect.bottom &&
-      playerRect.bottom > obstacleRect.top
-    ) {
-      return true;
-    } else {
-      return false;
-    }
-  }
+  //   return (
+  //     playerRect.left < obstacleRect.right &&
+  //     playerRect.right > obstacleRect.left &&
+  //     playerRect.top < obstacleRect.bottom &&
+  //     playerRect.bottom > obstacleRect.top
+  //   );
+  // }
   fireProjectile() {
     setInterval(() => {
       if (this.proImgIndex === this.proImg.length - 1) {
@@ -61,3 +57,5 @@ class Projectile {
     // this.oneProjectile.element.remove();
   }
 }
+
+export default Projectile;
