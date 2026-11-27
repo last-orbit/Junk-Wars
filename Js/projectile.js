@@ -24,7 +24,9 @@ class Projectile {
     this.element.style.left = `${this.left}px`;
     //add the image to the screen
     this.gameScreen.appendChild(this.element);
+    this.fireProjectile()
   }
+
   move() {
     this.left += 4;
     this.updatePosition();

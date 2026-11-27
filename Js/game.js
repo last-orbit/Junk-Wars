@@ -89,10 +89,20 @@ class Game {
       const obstacle = this.obstacle[i];
       // console.log("Here is the", obstacle);
       obstacle.move();
-      // console.log("Obstacle left:", obstacle.left);  
+      // console.log("Obstacle left:", obstacle.left);
       this.handlePlayerCollision(obstacle, i);
       this.checkObstacleBoundary(obstacle, i);
       // oneObstacle.spin();
+    }
+
+    for (let i = this.projectiles.length - 1; i >= 0; i--) {
+      const projectile = this.projectiles[i];
+      projectile.move();
+      this.checkProjectileBoundary(projectile, i);
+      for (let x = this.obstacle.length - 1; x >= 0; x--) {
+        const obstacle = this.obstacle[x];
+        this.handleProjectileCollision(projectile, i, obstacle, x);
+      }
     }
   }
 
@@ -109,11 +119,16 @@ class Game {
     }
   }
 
-  removeProjectile(oneProjectile, projectileIndex) {
+  removeProjectile(oneProjectile, index) {
+    console.log("Projectile removed due to boundary condition");
+    this.projectiles.splice(index, 1);
+    oneProjectile.element.remove();
+    console.log("Remaining projectiles:", this.projectiles.length);
+  }
+
+  checkProjectileBoundary(oneProjectile, index) {
     if (oneProjectile.left > 1500) {
-      console.log("Projectile removed due to boundary condition");
-      this.projectiles.splice(projectileIndex, 1);
-      oneProjectile.element.remove();
+      this.removeProjectile(oneProjectile, index);
     }
   }
 
@@ -130,40 +145,46 @@ class Game {
     this.livesElement.innerText = this.lives;
   }
 
-  checkGameOver() {
-    if (this.lives === 0) {
-      this.isGameOver = true;
-    }
-  }
-
-  // //this checks each oneObstacle if it collided with my player
-  //     const didHitMyShip = this.player.didCollide(oneObstacle);
-  //     if (didHitMyShip) {
-  //       //play the hit sound
-  //       this.hitSound.play();
-  //       //subtract a life
-  //       this.lives--;
-  //       this.player.element.classList.add("got-hit");
-  //       setTimeout(() => {
-  //         this.player.element.classList.remove("got-hit");
-  //       }, 1000);
-  //       if (this.lives === 0) {
-  //         this.isGameOver = true;
-  //       }
-
-  //       //update the lives DOM to the new value
-  //       this.livesElement.innerText = this.lives;
-  //       this.obstacle.splice(oneObstacleIndex, 1);
-  //       //remove the red car from the DOM
-  //       oneObstacle.element.remove();
-  //     }
-  //     });
-
   handlePlayerCollision(obstacle, index) {
     if (didCollide(this.player.element, obstacle.element)) {
       this.updateLives(); //done
       this.removeObstacle(obstacle, index); //done
       this.checkGameOver(); //done
+    }
+  }
+
+  handleProjectileCollision(
+    oneProjectile,
+    projectileIndex,
+    oneObstacle,
+    obstacleIndex,
+  ) {
+    if (didCollide(oneProjectile.element, oneObstacle.element)) {
+
+      console.log("collision detected");
+
+      oneProjectile.element.src = 'assets/Explosions/exp1preview.gif';
+
+      this.removeObstacle(oneObstacle, obstacleIndex);
+
+      this.score += 3;
+      this.scoreElement.innerText = this.score;
+
+      this.pointSound.play();
+
+      setTimeout(() => {
+        oneProjectile.element.remove();
+      }, 500);
+
+        this.projectiles.splice(projectileIndex, 1);
+      return true;
+    }
+    return false;
+  }
+
+  checkGameOver() {
+    if (this.lives === 0) {
+      this.isGameOver = true;
     }
   }
 
@@ -209,3 +230,26 @@ class Game {
 }
 
 export default Game;
+
+// //this checks each oneObstacle if it collided with my player
+//     const didHitMyShip = this.player.didCollide(oneObstacle);
+//     if (didHitMyShip) {
+//       //play the hit sound
+//       this.hitSound.play();
+//       //subtract a life
+//       this.lives--;
+//       this.player.element.classList.add("got-hit");
+//       setTimeout(() => {
+//         this.player.element.classList.remove("got-hit");
+//       }, 1000);
+//       if (this.lives === 0) {
+//         this.isGameOver = true;
+//       }
+
+//       //update the lives DOM to the new value
+//       this.livesElement.innerText = this.lives;
+//       this.obstacle.splice(oneObstacleIndex, 1);
+//       //remove the red car from the DOM
+//       oneObstacle.element.remove();
+//     }
+//     });
