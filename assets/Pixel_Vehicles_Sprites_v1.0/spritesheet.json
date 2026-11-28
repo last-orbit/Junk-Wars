@@ -1,0 +1,484 @@
+{
+ "meta": {
+  "name": "Pixel Vehicles Sprites",
+  "tile_size": 32,
+  "columns": 10,
+  "rows": 6,
+  "image": "spritesheet.png",
+  "count": 59
+ },
+ "frames": {
+  "car_red": {
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 0
+  },
+  "car_blue": {
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 1
+  },
+  "car_yellow": {
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 2
+  },
+  "car_green": {
+   "x": 96,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 3
+  },
+  "car_white": {
+   "x": 128,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 4
+  },
+  "taxi": {
+   "x": 160,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 5
+  },
+  "police_car": {
+   "x": 192,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 6
+  },
+  "sports_car": {
+   "x": 224,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 7
+  },
+  "jeep": {
+   "x": 256,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 8
+  },
+  "ambulance": {
+   "x": 288,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 9
+  },
+  "fire_truck": {
+   "x": 0,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 10
+  },
+  "pickup_truck": {
+   "x": 32,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 11
+  },
+  "delivery_van": {
+   "x": 64,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 12
+  },
+  "camper_van": {
+   "x": 96,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 13
+  },
+  "school_bus": {
+   "x": 128,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 14
+  },
+  "city_bus": {
+   "x": 160,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 15
+  },
+  "dump_truck": {
+   "x": 192,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 16
+  },
+  "cargo_truck": {
+   "x": 224,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 17
+  },
+  "tractor": {
+   "x": 256,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 18
+  },
+  "tractor_red": {
+   "x": 288,
+   "y": 32,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 19
+  },
+  "motorcycle": {
+   "x": 0,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 20
+  },
+  "scooter": {
+   "x": 32,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 21
+  },
+  "bicycle": {
+   "x": 64,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 22
+  },
+  "bicycle_red": {
+   "x": 96,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 23
+  },
+  "skateboard": {
+   "x": 128,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 24
+  },
+  "golf_cart": {
+   "x": 160,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 25
+  },
+  "tank": {
+   "x": 192,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 26
+  },
+  "desert_tank": {
+   "x": 224,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 27
+  },
+  "train_locomotive": {
+   "x": 256,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 28
+  },
+  "train_blue": {
+   "x": 288,
+   "y": 64,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 29
+  },
+  "tram": {
+   "x": 0,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 30
+  },
+  "train_wagon": {
+   "x": 32,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 31
+  },
+  "mine_cart": {
+   "x": 64,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "cars",
+   "index": 32
+  },
+  "airplane_white": {
+   "x": 96,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "air",
+   "index": 33
+  },
+  "airplane_red": {
+   "x": 128,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "air",
+   "index": 34
+  },
+  "fighter_jet": {
+   "x": 160,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "air",
+   "index": 35
+  },
+  "helicopter_red": {
+   "x": 192,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "air",
+   "index": 36
+  },
+  "helicopter_green": {
+   "x": 224,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "air",
+   "index": 37
+  },
+  "biplane": {
+   "x": 256,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "air",
+   "index": 38
+  },
+  "hot_air_balloon": {
+   "x": 288,
+   "y": 96,
+   "w": 32,
+   "h": 32,
+   "category": "air",
+   "index": 39
+  },
+  "blimp": {
+   "x": 0,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "air",
+   "index": 40
+  },
+  "ufo": {
+   "x": 32,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "air",
+   "index": 41
+  },
+  "rocket_red": {
+   "x": 64,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "air",
+   "index": 42
+  },
+  "rocket_blue": {
+   "x": 96,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "air",
+   "index": 43
+  },
+  "space_shuttle": {
+   "x": 128,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "air",
+   "index": 44
+  },
+  "paper_plane": {
+   "x": 160,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "air",
+   "index": 45
+  },
+  "sailboat_red": {
+   "x": 192,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "sea",
+   "index": 46
+  },
+  "sailboat_blue": {
+   "x": 224,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "sea",
+   "index": 47
+  },
+  "motor_boat": {
+   "x": 256,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "sea",
+   "index": 48
+  },
+  "cruise_ship": {
+   "x": 288,
+   "y": 128,
+   "w": 32,
+   "h": 32,
+   "category": "sea",
+   "index": 49
+  },
+  "rowboat": {
+   "x": 0,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "sea",
+   "index": 50
+  },
+  "submarine_yellow": {
+   "x": 32,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "sea",
+   "index": 51
+  },
+  "submarine_grey": {
+   "x": 64,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "sea",
+   "index": 52
+  },
+  "pirate_ship": {
+   "x": 96,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "sea",
+   "index": 53
+  },
+  "canoe": {
+   "x": 128,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "sea",
+   "index": 54
+  },
+  "lifeboat": {
+   "x": 160,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "sea",
+   "index": 55
+  },
+  "jet_ski": {
+   "x": 192,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "sea",
+   "index": 56
+  },
+  "steamship": {
+   "x": 224,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "sea",
+   "index": 57
+  },
+  "hovercraft": {
+   "x": 256,
+   "y": 160,
+   "w": 32,
+   "h": 32,
+   "category": "sea",
+   "index": 58
+  }
+ }
+}

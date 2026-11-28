@@ -1,5 +1,5 @@
 import Player from "./player.js";
-import Obstacles from "./obstacles.js";
+import { Obstacles, Cardboard, Satellite, Bird } from "./obstacles.js";
 // import Projectile from "./projectile.js";
 import { didCollide } from "./utils.js/collision.js";
 
@@ -72,12 +72,21 @@ class Game {
       clearInterval(this.gameIntervalId);
       this.gameOver();
     }
-
+    // One Set of obsctacles
     if (this.frames % 80 === 0) {
-      this.obstacle.push(new Obstacles(this.gameScreen));
+      this.obstacle.push(new Cardboard(this.gameScreen));
     }
+    // Another Set of obstacles
     if (this.frames % 140 === 0) {
       this.obstacle.push(new Obstacles(this.gameScreen));
+    }
+
+    if (this.frames % 200 === 0) {
+      this.obstacle.push(new Satellite(this.gameScreen));
+    }
+
+    if (this.frames % 280 === 0) {
+      this.obstacle.push(new Bird(this.gameScreen));
     }
   }
 
@@ -160,10 +169,9 @@ class Game {
     obstacleIndex,
   ) {
     if (didCollide(oneProjectile.element, oneObstacle.element)) {
-
       console.log("collision detected");
 
-      oneProjectile.element.src = 'assets/Explosions/exp1preview.gif';
+      oneProjectile.element.src = "assets/Explosions/exp1preview.gif";
 
       this.removeObstacle(oneObstacle, obstacleIndex);
 
@@ -176,7 +184,7 @@ class Game {
         oneProjectile.element.remove();
       }, 500);
 
-        this.projectiles.splice(projectileIndex, 1);
+      this.projectiles.splice(projectileIndex, 1);
       return true;
     }
     return false;
@@ -207,7 +215,7 @@ class Game {
     finalScoreElement.innerText = this.score;
     gameEndH1.innerText = "Too Easy!";
     gameEndP.innerText =
-      "You have successfully navigated through the asteroid field!";
+      "You have successfully navigated through the trash field!";
   }
 
   gameOver() {

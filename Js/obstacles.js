@@ -28,4 +28,74 @@ class Obstacles {
   }
 }
 
-export default Obstacles;
+class Cardboard extends Obstacles {
+  constructor(gameScreen) {
+    super(gameScreen);
+    this.element.src = "assets/trash assets/box 1 dynamic.png";
+    // this.element.style.transform = "rotate(90deg)";
+    this.element.style.animation = "10s spin infinite linear"
+
+
+  }
+}
+
+class Satellite extends Obstacles {
+  constructor(gameScreen) {
+    super(gameScreen);
+    this.element.src = "assets/trash assets/satellite dish.png"
+    this.element.style.animation = "6s spin infinite linear"
+    // this.element.style.transform = "rotate(90deg)";
+
+  }
+}
+
+class Bird {
+  constructor(gameScreen) {
+    this.gameScreen = gameScreen;
+
+    this.width = 160;
+    this.height = 160;
+    this.left = 1480;
+    this.top = 200;
+
+    this.frame = 0;
+    this.frameCount = 8;
+
+    this.element = document.createElement("div");
+
+    this.element.style.position = "absolute";
+    this.element.style.width = `${this.width}px`;
+    this.element.style.height = `${this.height}px`;
+
+    this.element.style.backgroundImage =
+      'url("assets/Pixel Art Bird 16x16/BirdSpriteBig.png")';
+
+    this.element.style.backgroundPosition = "0px -160px";
+    this.element.style.backgroundRepeat = "no-repeat";
+    this.element.style.imageRendering = "pixelated";
+
+    this.element.style.left = `${this.left}px`;
+    this.element.style.top = `${this.top}px`;
+
+    this.gameScreen.appendChild(this.element);
+
+    this.animate();
+  }
+
+  animate() {
+    this.animationInterval = setInterval(() => {
+      this.frame = (this.frame + 1) % this.frameCount;
+
+      this.element.style.backgroundPosition =
+        `-${this.frame * this.width}px -160px`;
+    }, 100);
+  }
+
+  move() {
+    this.left -= 3;
+    this.element.style.left = `${this.left}px`;
+  }
+}
+
+
+export {Obstacles, Cardboard, Satellite, Bird};

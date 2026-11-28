@@ -55,6 +55,16 @@
   }
 }
 
+/* Keyframe animation for spinning obstacles */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -74,9 +84,8 @@ body {
   width: 100%;
   overflow-y: hidden;
   overflow-x: hidden;
-  background-image: url("../assets/Backgrounds/Clouds/Clouds2/4.png");
-  background-color: rgba(56, 56, 156, 0.658);
-  background-size: cover;
+  background-image: url("../assets/Backgrounds/BG_DesertMountains/background3.png");
+  background-color: rgba(6, 39, 51, 0.66);
   animation: slide 25s linear infinite;
   /* background-size: cover; */
 }
