@@ -169,7 +169,7 @@ button:hover {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  background-image: url("../assets/Backgrounds/BG_DesertMountains/background1.png");
+  /* background-image: url("../assets/Backgrounds/BG_DesertMountains/background1.png"); */
   animation: slide 5s linear infinite;
   background-size: cover;
   height: 100%;

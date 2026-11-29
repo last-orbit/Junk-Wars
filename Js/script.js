@@ -6,6 +6,7 @@ window.onload = function () {
   const restartButton = document.getElementById("restart-button");
   const player1 = document.getElementById("player1");
   const player2 = document.getElementById("player2");
+  const gameContainer = document.getElementById("game-container")
   //Create an audio element for the game-intro
   const audioButton = document.getElementById("audio-symbol");
   let myGame;
@@ -109,16 +110,36 @@ window.onload = function () {
   });
 
   function startGame() {
-    let playerImage
+    let playerImage;
+    let rotateImage1 = false;
+    let rotateImage2 = false;
+    let backgroundImage
+    
     console.log("start game");
     if (player1.classList.contains("selected")) {
-      playerImage = "assets/Ships/Spaceship01.png";
+      playerImage = "assets/Pixel_Vehicles_Sprites_v1.0/PNG/32x32/sea/submarine_yellow.png";
+      rotateImage1 = true;
+      backgroundImage = "assets/Oceanbkg/Midground/Ocean2.png";
     } else if (player2.classList.contains("selected")) {
-      playerImage = "assets/Ships/Spaceship02.png";
+      playerImage = "assets/Pixel_Vehicles_Sprites_v1.0/PNG/32x32/air/blimp.png";
+      rotateImage2 = true;
+      backgroundImage = "assets/Backgrounds/Clouds/Clouds2/4.png"
     } else {
-      playerImage = "assets/Ships/Spaceship01.png";
+      playerImage = "assets/Pixel_Vehicles_Sprites_v1.0/PNG/32x32/sea/submarine_yellow.png";
+      backgroundImage = "assets/Oceanbkg/Midground/Ocean0.png";
+      rotateImage1 = true;
     }
     myGame = new Game(playerImage);
+
+    gameContainer.style.backgroundImage = `url("${backgroundImage}")`;
+
+    if (rotateImage1){
+      myGame.player.element.style.transform = "rotateY(180deg)";
+    }
+
+    if (rotateImage2) {
+      myGame.player.element.style.transform = "rotate(360deg)";
+    }
     myGame.start(); // added
   }
 };

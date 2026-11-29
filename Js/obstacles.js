@@ -68,7 +68,7 @@ class Bird {
     this.element.style.height = `${this.height}px`;
 
     this.element.style.backgroundImage =
-      'url("assets/Pixel Art Bird 16x16/BirdSpriteBig.png")';
+      'url("assets/Pixel Art Bird 16x16/BirdSprite.png")';
 
     this.element.style.backgroundPosition = "0px -160px";
     this.element.style.backgroundRepeat = "no-repeat";
