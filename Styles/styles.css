@@ -70,39 +70,58 @@
 *::after {
   box-sizing: border-box;
   font-family: "pressStart";
-  font-size: 16px;
+  /* font-size: 16px; */
   color: white;
 }
 
 body {
   margin: 0;
-  font-size: 1.3rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  width: 100%;
+  min-height: 100vh;
+  /* width: 100%;
   overflow-y: hidden;
   overflow-x: hidden;
   background-image: url("../assets/Backgrounds/BG_DesertMountains/background3.png");
   background-color: rgba(6, 39, 51, 0.66);
   animation: slide 25s linear infinite;
-  /* background-size: cover; */
+  background-size: cover;
+  background-position: center; */
+}
+
+.background{
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background-color: rgba(6, 39, 51, 0.66);
+  background-image: url("../assets/Backgrounds/BG_DesertMountains/background3.png");
+  background-size: auto 100%;
+  background-position: center;
+  background-repeat: repeat-x;
+
+  animation: slide 25s linear infinite;
 }
 /* IDs */
 /**************Game Intro******************/
 #game-intro {
+  font-size: 1.3rem;
   text-align: center;
+  display:flex;
+  flex-direction: column;
   /* margin-top: auto 0px auto 0px; */
 }
 
 #game-text {
   text-align: center;
-  display: flex;
+  color: white;
+  display: none;
+  flex-direction: column;
   justify-content: center;
-  align-items: center;
+  /* align-items: center; */
   background-color: rgba(0, 0, 0, 0.808);
-  height: 400px;
+  height: 600px;
   width: 95%;
   margin: 0 auto;
   align-items: center;
@@ -131,9 +150,10 @@ body {
   cursor: pointer;
 }
 #players {
-  display: flex;
-  justify-content: space-evenly;
-  margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    width: 40%;
 }
 
 #players img {
@@ -204,10 +224,10 @@ button:hover {
 .key-info {
   background-color: rgb(65, 81, 81);
   display: flex !important;
-  animation: hide 5s;
+  /* animation: hide 5s;
   animation:
     flash 1s steps(1, start) 5,
-    fadeOut 3s ease 2.5s forwards;
+    fadeOut 3s ease 2.5s forwards; */
 }
 
 #ctrl-info span {

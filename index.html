@@ -14,9 +14,21 @@
     <script type="module" src="./Js/script.js"></script>
   </head>
   <body>
+    <div class="background"></div>
     <section id="game-intro">
       <h1>Junk Wars</h1>
-      <p>A retro game that doesn't actually take place in space.</p>
+      <p>A retro game that has a lot of junk in it.</p>
+      <button id="next-button" class="button">Start</button>
+      <p id="coins">Insert Coins!!</p>
+      <button id="audio-symbol"></button>
+    </section>
+    <section id="game-text">
+      <p>
+        You were sitting in a boring meeting, when something terrible happened... <br />
+        A giant trash ball from outer space has hit your planet of Fjorn-II.
+        Sources say it is from planet Earth. Your mission is to clean up the mess, the only way you know how. <br />
+        By blowing it up...
+      </p>
       <p>Now!</p>
       <p>---Choose your Location---</p>
       <section id="players">
@@ -37,18 +49,6 @@
           <p>AIR</p>
         </button>
       </section>
-      <button id="start-button" class="button">Start Game</button>
-      <p id="coins">Insert Coins!!</p>
-      <button id="audio-symbol"></button>
-    </section>
-    <section id="game-text" style="display: none">
-      <p>
-        You were sitting in a boring meeting, when something terrible happen... <br />
-        A giant trash ball from outer space has hit your planet of flexeraluna,
-        sources say it is from planet earth. Your mission is save the planet
-        from this trash by the only way you know how. <br />
-        By blowing it up...
-      </p>
       <div id="ctrl-info" class="key-info">
         <!-- has the controls? -->
         <p>Use <span id="space-bar"></span> to shoot</p>

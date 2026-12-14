@@ -3,9 +3,12 @@ import Projectile from "./projectile.js";
 
 window.onload = function () {
   const startButton = document.getElementById("start-button");
+  const nextButton = document.getElementById("next-button");
   const restartButton = document.getElementById("restart-button");
   const player1 = document.getElementById("player1");
   const player2 = document.getElementById("player2");
+  const gameIntro = document.getElementById("game-intro");
+  const gameText = document.getElementById("game-text")
   const gameContainer = document.getElementById("game-container")
   //Create an audio element for the game-intro
   const audioButton = document.getElementById("audio-symbol");
@@ -40,6 +43,13 @@ window.onload = function () {
       audioButton.classList.remove("volume-on");
       audioButton.classList.add("volume-off"); // Add the "volume off" class
     }
+  });
+
+  nextButton.addEventListener("click", function () {
+    introSound.pause();
+    introSound.currentTime = 0;
+    gameIntro.style.display = "none"
+    gameText.style.display = "flex"
   });
   startButton.addEventListener("click", function () {
     introSound.pause();
@@ -91,6 +101,7 @@ window.onload = function () {
       }
     }
   });
+
   //when you release a key, stop the player from moving
   document.addEventListener("keyup", () => {
     myGame.player.directionX = 0;
