@@ -110,31 +110,9 @@ body {
   text-align: center;
   display:flex;
   flex-direction: column;
-  /* margin-top: auto 0px auto 0px; */
-}
-
-#game-text {
-  text-align: center;
-  color: white;
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  /* align-items: center; */
-  background-color: rgba(0, 0, 0, 0.808);
-  height: 600px;
-  width: 95%;
-  margin: 0 auto;
   align-items: center;
-  border-radius: 15px;
-}
-
-#game-text p {
-  font-size: 1.1rem;
-  line-height: 1.5;
-  /* height: 1.5em; */
-  width: 100%;
-  white-space: normal; /* Changed to nowrap for typing effect */
-  overflow: hidden;
+  /* align-content: center; */
+  /* margin-top: auto 0px auto 0px; */
 }
 
 #game-intro h1 {
@@ -142,6 +120,12 @@ body {
   text-transform: uppercase;
   font-size: 3rem;
 }
+
+#game-intro button {
+ width: 30%;
+ margin-top: 15px;
+}
+
 .player {
   background-color: rgba(40, 36, 31, 0.822);
   border-radius: 15px;
@@ -152,7 +136,7 @@ body {
 #players {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 15px;
+    margin: 6px auto 25px auto;
     width: 40%;
 }
 
@@ -160,6 +144,14 @@ body {
   width: 60px;
   height: 60px;
   /* margin: 5px 5px; */
+}
+
+#player1, #player2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
 }
 
 button:hover {
@@ -180,6 +172,33 @@ button:hover {
   width: 52px !important;
   height: 42px !important;
   background-position: center;
+}
+
+/**************Game Text******************/
+
+
+#game-text {
+  text-align: center;
+  color: white;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  /* align-items: center; */
+  background-color: rgba(0, 0, 0, 0.808);
+  height: 600px;
+  width: 95%;
+  margin: 0 auto;
+  align-items: center;
+  border-radius: 15px;
+}
+
+#game-text p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  /* height: 1.5em; */
+  width: 90%;
+  white-space: normal; /* Changed to nowrap for typing effect */
+  overflow: hidden;
 }
 
 /**************Game Screen******************/
@@ -230,6 +249,16 @@ button:hover {
     fadeOut 3s ease 2.5s forwards; */
 }
 
+.key-info p{
+  background-color:white;
+  color:black;
+  padding:3px;
+  border-radius:3px
+  margin: auto;
+  flex-direction : row;
+
+}
+
 #ctrl-info span {
   display: inline-flex;
   height: 20px;
@@ -244,12 +273,14 @@ button:hover {
   align-items: center;
   margin: auto 10px;
   font-size: 0.8rem;
+  justify-content: center;
+  border-radius:6px;
 }
 
 #space-bar {
   background-image: url("../assets/Control-keys/space-button-icon2.png");
-  height: 60px !important;
-  width: 60px !important;
+  height: 45px !important;
+  width: 45px !important;
 }
 
 #left-ctrl {

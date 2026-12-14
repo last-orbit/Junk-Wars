@@ -2,7 +2,7 @@ import Game from "./game.js";
 import Projectile from "./projectile.js";
 
 window.onload = function () {
-  const startButton = document.getElementById("start-button");
+  const startButton = document.getElementById("start-game");
   const nextButton = document.getElementById("next-button");
   const restartButton = document.getElementById("restart-button");
   const player1 = document.getElementById("player1");
@@ -46,11 +46,12 @@ window.onload = function () {
   });
 
   nextButton.addEventListener("click", function () {
-    introSound.pause();
-    introSound.currentTime = 0;
+    // introSound.pause();
+    // introSound.currentTime = 0;
     gameIntro.style.display = "none"
     gameText.style.display = "flex"
   });
+
   startButton.addEventListener("click", function () {
     introSound.pause();
     introSound.currentTime = 0;
@@ -125,6 +126,8 @@ window.onload = function () {
     let rotateImage1 = false;
     let rotateImage2 = false;
     let backgroundImage
+    gameText.style.display = "none"
+ 
     
     console.log("start game");
     if (player1.classList.contains("selected")) {

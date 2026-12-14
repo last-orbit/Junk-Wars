@@ -77,9 +77,9 @@ class Game {
       this.obstacle.push(new Cardboard(this.gameScreen));
     }
     // Another Set of obstacles
-    if (this.frames % 140 === 0) {
-      this.obstacle.push(new Obstacles(this.gameScreen));
-    }
+    // if (this.frames % 140 === 0) {
+    //   this.obstacle.push(new Obstacles(this.gameScreen));
+    // }
 
     if (this.frames % 200 === 0) {
       this.obstacle.push(new Satellite(this.gameScreen));

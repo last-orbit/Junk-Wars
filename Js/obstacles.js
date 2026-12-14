@@ -10,7 +10,7 @@ class Obstacles {
     this.width = 80;
     this.height = 80;
     this.element = document.createElement("img");
-    this.element.src = "assets/Obstacles/Items/Asteroids01.png";
+    // this.element.src = "assets/Obstacles/Items/Asteroids01.png";
     this.element.style.position = "absolute";
     this.element.style.height = `${this.height}px`;
     this.element.style.width = `${this.width}px`;
