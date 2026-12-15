@@ -33,7 +33,7 @@ class Cardboard extends Obstacles {
     super(gameScreen);
     this.element.src = "assets/trash assets/box 1 dynamic.png";
     // this.element.style.transform = "rotate(90deg)";
-    this.element.style.animation = "10s spin infinite linear"
+    this.element.style.animation = "15s spin infinite linear"
 
 
   }
@@ -43,7 +43,7 @@ class Satellite extends Obstacles {
   constructor(gameScreen) {
     super(gameScreen);
     this.element.src = "assets/trash assets/satellite dish.png"
-    this.element.style.animation = "6s spin infinite linear"
+    this.element.style.animation = "15s spin infinite linear"
     // this.element.style.transform = "rotate(90deg)";
 
   }

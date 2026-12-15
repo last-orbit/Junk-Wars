@@ -10,6 +10,7 @@ window.onload = function () {
   const gameIntro = document.getElementById("game-intro");
   const gameText = document.getElementById("game-text")
   const gameContainer = document.getElementById("game-container")
+  const background = document.querySelector(".background")
   //Create an audio element for the game-intro
   const audioButton = document.getElementById("audio-symbol");
   let myGame;
@@ -63,50 +64,58 @@ window.onload = function () {
     window.location.reload();
   });
 
+const movementKeys = [
+  "ArrowRight", "KeyD",
+  "ArrowLeft", "KeyA",
+  "ArrowUp", "KeyW",
+  "ArrowDown", "KeyS"
+];
+
   document.addEventListener("keydown", (event) => {
-    console.log("a key was pressed", event.code);
-    //check for which button was pressed
+    if (!myGame) return;
+
+    // Track movement keys
+    if (movementKeys.includes(event.code)) {
+      event.preventDefault();
+      myGame.keysPressed.add(event.code);
+    }
+
+    // Secret code
     if (event.altKey && event.code === "KeyC") {
       myGame.score += 100;
       myGame.scoreElement.innerText = myGame.score;
       secretSound.play();
       myGame.player.element.src =
         "assets/Ships/Main Ship - Base - Full health.png";
-      // return changeChar()
     }
-    if (event.code === "ArrowRight" || event.code === "KeyD") {
-      myGame.player.directionX = 4;
-    }
-    if (event.code === "ArrowLeft" || event.code === "KeyA") {
-      myGame.player.directionX = -4;
-    }
-    if (event.code === "ArrowUp" || event.code === "KeyW") {
-      myGame.player.directionY = -4;
-    }
-    if (event.code === "ArrowDown" || event.code === "KeyS") {
-      myGame.player.directionY = 4;
-    }
+
+    // Fire projectile
     if (event.code === "Space") {
-      fireProjectile.play();
-      console.log("firing projectile");
-      const projectileLeft = myGame.player.left + 105;
-      const projectileTop = myGame.player.top;
+      event.preventDefault();
+
       if (myGame.canFire) {
-        myGame.projectiles.push(new Projectile(projectileLeft, projectileTop));
+        fireProjectile.play();
+
+        const projectileLeft = myGame.player.left + 105;
+        const projectileTop = myGame.player.top;
+
+        myGame.projectiles.push(
+          new Projectile(projectileLeft, projectileTop)
+        );
 
         myGame.canFire = false;
+
         setTimeout(() => {
           myGame.canFire = true;
-          // Reset canFire after cooldown
         }, myGame.fireCoolDown);
       }
     }
   });
 
-  //when you release a key, stop the player from moving
-  document.addEventListener("keyup", () => {
-    myGame.player.directionX = 0;
-    myGame.player.directionY = 0;
+  document.addEventListener("keyup", (event) => {
+    if (!myGame) return;
+
+    myGame.keysPressed.delete(event.code);
   });
 
   player1.addEventListener("click", function () {
@@ -127,8 +136,8 @@ window.onload = function () {
     let rotateImage2 = false;
     let backgroundImage
     gameText.style.display = "none"
- 
-    
+
+
     console.log("start game");
     if (player1.classList.contains("selected")) {
       playerImage = "assets/Pixel_Vehicles_Sprites_v1.0/PNG/32x32/sea/submarine_yellow.png";
@@ -145,14 +154,16 @@ window.onload = function () {
     }
     myGame = new Game(playerImage);
 
-    gameContainer.style.backgroundImage = `url("${backgroundImage}")`;
+    background.style.backgroundImage = `url("${backgroundImage}")`;
 
     if (rotateImage1){
       myGame.player.element.style.transform = "rotateY(180deg)";
+      background.style.backgroundColor = "darkBlue";
     }
 
     if (rotateImage2) {
       myGame.player.element.style.transform = "rotate(360deg)";
+      background.style.backgroundColor = "skyBlue";
     }
     myGame.start(); // added
   }

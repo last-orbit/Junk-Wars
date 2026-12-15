@@ -80,6 +80,7 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  height: 100vh
   /* width: 100%;
   overflow-y: hidden;
   overflow-x: hidden;
@@ -95,7 +96,7 @@ body {
   inset: 0;
   z-index: -1;
 
-  background-color: rgba(6, 39, 51, 0.66);
+  background-color: rgba(9, 76, 100, 0.66);
   background-image: url("../assets/Backgrounds/BG_DesertMountains/background3.png");
   background-size: auto 100%;
   background-position: center;
@@ -206,19 +207,17 @@ button:hover {
 #game-container {
   display: none;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
-  /* background-image: url("../assets/Backgrounds/BG_DesertMountains/background1.png"); */
-  animation: slide 5s linear infinite;
-  background-size: cover;
   height: 100%;
 }
 
-#stat-info,
-#ctrl-info {
+#stat-info {
   display: flex;
   width: 95%;
   justify-content: space-between;
+  flex-shrink: 0;
+  margin-top: 10px;
 }
 
 /* #banner-text {

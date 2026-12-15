@@ -7,6 +7,7 @@ class Game {
   constructor(playerImage) {
     // variables
     this.startScreen = document.getElementById("game-intro");
+    this.gameText = document.getElementById("game-text");
     this.gameContainer = document.getElementById("game-container");
     this.gameScreen = document.getElementById("game-screen");
     this.endScreen = document.getElementById("game-end");
@@ -23,6 +24,7 @@ class Game {
     this.isGameOver = false;
     this.isGameWon = false;
     this.canFire = true;
+    this.keysPressed = new Set();
     this.fireCoolDown = 400;
     this.gameIntervalID = null;
     this.gameLoopFrequency = Math.round(1000 / 60);
@@ -45,7 +47,7 @@ class Game {
     this.gameContainer.style.width = `${this.width}%`;
     // Hide the start screen
     this.startScreen.style.display = "none";
-
+    this.gameText.style.display = "none";
     // Show the game screen
     this.gameContainer.style.display = "flex";
 
@@ -91,6 +93,7 @@ class Game {
   }
 
   update() {
+    this.handlePlayerMovement();
     //this calls the move method from the Player class
     this.player.move();
     // this.enemy.move();
@@ -152,6 +155,28 @@ class Game {
     }, 1000);
     //update the lives DOM to the new value
     this.livesElement.innerText = this.lives;
+  }
+
+  handlePlayerMovement() {
+  const keys = this.keysPressed;
+
+  // Calculate horizontal movement
+    if (keys.has("ArrowLeft") || keys.has("KeyA")) {
+      this.player.directionX = -4;
+    } else if (keys.has("ArrowRight") || keys.has("KeyD")) {
+      this.player.directionX = 4;
+    } else {
+      this.player.directionX = 0;
+    }
+
+  // Calculate vertical movement
+    if (keys.has("ArrowUp") || keys.has("KeyW")) {
+      this.player.directionY = -4;
+    } else if (keys.has("ArrowDown") || keys.has("KeyS")) {
+      this.player.directionY = 4;
+    } else {
+      this.player.directionY = 0;
+    }
   }
 
   handlePlayerCollision(obstacle, index) {
