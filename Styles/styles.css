@@ -69,8 +69,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
-  font-family: "pressStart";
-  /* font-size: 16px; */
+  font-family: "pressStart", sans-serif;
   color: white;
 }
 
@@ -81,14 +80,6 @@ body {
   align-items: center;
   min-height: 100vh;
   height: 100vh
-  /* width: 100%;
-  overflow-y: hidden;
-  overflow-x: hidden;
-  background-image: url("../assets/Backgrounds/BG_DesertMountains/background3.png");
-  background-color: rgba(6, 39, 51, 0.66);
-  animation: slide 25s linear infinite;
-  background-size: cover;
-  background-position: center; */
 }
 
 .background{
@@ -112,8 +103,6 @@ body {
   display:flex;
   flex-direction: column;
   align-items: center;
-  /* align-content: center; */
-  /* margin-top: auto 0px auto 0px; */
 }
 
 #game-intro h1 {
@@ -144,7 +133,6 @@ body {
 #players img {
   width: 60px;
   height: 60px;
-  /* margin: 5px 5px; */
 }
 
 #player1, #player2 {
@@ -184,7 +172,6 @@ button:hover {
   display: none;
   flex-direction: column;
   justify-content: center;
-  /* align-items: center; */
   background-color: rgba(0, 0, 0, 0.808);
   height: 600px;
   width: 95%;
@@ -196,7 +183,6 @@ button:hover {
 #game-text p {
   font-size: 1.1rem;
   line-height: 1.5;
-  /* height: 1.5em; */
   width: 90%;
   white-space: normal; /* Changed to nowrap for typing effect */
   overflow: hidden;
@@ -220,7 +206,6 @@ button:hover {
   margin-top: 10px;
 }
 
-/* Overall controls container */
 .key-info {
   background-color: rgb(65, 81, 81);
   display: flex;
@@ -230,7 +215,6 @@ button:hover {
   padding: 10px;
 }
 
-/* Individual control instructions */
 .key-info p {
   display: flex;
   align-items: center;
@@ -248,12 +232,11 @@ button:hover {
   border-radius: 3px;
   box-shadow: 3px 3px 0 #252033;
 
-  font-family: "pressStart";
+  font-family: "pressStart", sans-serif;
   font-size: 0.65rem;
   white-space: nowrap;
 }
 
-/* Keyboard key images */
 #ctrl-info span {
   display: inline-flex;
   flex-shrink: 0;
@@ -294,7 +277,6 @@ button:hover {
 
 #game-end {
   text-align: center;
-  /* margin-top: auto 0px auto 0px; */
 }
 
 #game-end h1 {
@@ -354,31 +336,3 @@ button:hover {
   position: relative;
   top: 0.2em;
 }
-/* .key-info{
-     width:500px
-}
-
-.end-scores {
-  display: flex;
-  justify-content: space-around;
-}
-/*
- .explosion {
-  width: 104px;
-  height: 48px;
-  background-image: url('../assets/Weapons/explosion-b.png') no-repeat center
-    center;
-  background-repeat: no-repeat;
-  animation: explode-animation 2s steps(10) forwards;
-
-
-@keyframes explode-animation {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: -1040px 0;
-  }
-}
-
-*/

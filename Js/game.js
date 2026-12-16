@@ -282,26 +282,3 @@ class Game {
 }
 
 export default Game;
-
-// //this checks each oneObstacle if it collided with my player
-//     const didHitMyShip = this.player.didCollide(oneObstacle);
-//     if (didHitMyShip) {
-//       //play the hit sound
-//       this.hitSound.play();
-//       //subtract a life
-//       this.lives--;
-//       this.player.element.classList.add("got-hit");
-//       setTimeout(() => {
-//         this.player.element.classList.remove("got-hit");
-//       }, 1000);
-//       if (this.lives === 0) {
-//         this.isGameOver = true;
-//       }
-
-//       //update the lives DOM to the new value
-//       this.livesElement.innerText = this.lives;
-//       this.obstacle.splice(oneObstacleIndex, 1);
-//       //remove the red car from the DOM
-//       oneObstacle.element.remove();
-//     }
-//     });
