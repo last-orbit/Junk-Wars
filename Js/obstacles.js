@@ -17,7 +17,7 @@ class Obstacles {
     this.element.style.top = `${this.top}px`;
     this.element.style.left = `${this.left}px`;
     //add the image to the screen
-    this.gameScreen.appendChild(this.element);
+    // this.gameScreen.appendChild(this.element);
   }
   move() {
     this.left -= 3;
@@ -34,6 +34,7 @@ class Cardboard extends Obstacles {
     this.element.src = "assets/trash assets/box 1 dynamic.png";
     // this.element.style.transform = "rotate(90deg)";
     this.element.style.animation = "15s spin infinite linear"
+    this.gameScreen.appendChild(this.element);
 
 
   }
@@ -43,34 +44,50 @@ class Satellite extends Obstacles {
   constructor(gameScreen) {
     super(gameScreen);
     this.element.src = "assets/trash assets/satellite dish.png"
-    this.element.style.animation = "15s spin infinite linear"
+    this.element.style.animation = "5s spin infinite linear"
     // this.element.style.transform = "rotate(90deg)";
 
+    this.gameScreen.appendChild(this.element);
   }
 }
 
-class Bird {
+class Bottle extends Obstacles {
   constructor(gameScreen) {
-    this.gameScreen = gameScreen;
+    super(gameScreen);
 
+    this.element.src = "assets/trash assets/water bottle clean.png"
+
+    this.width = 25;
+    this.height = 50;
+
+    this.element.style.width = `${this.width}px`;
+    this.element.style.height = `${this.height}px`;
+    this.element.style.animation = "5s spin infinite linear"
+    // this.element.style.transform = "rotate(90deg)";
+
+    this.gameScreen.appendChild(this.element);
+  }
+}
+
+class Animal {
+  constructor(gameScreen){
+    this.gameScreen = gameScreen;
+    
     this.width = 160;
     this.height = 160;
     this.left = 1480;
     this.top = 200;
-
+    
     this.frame = 0;
     this.frameCount = 8;
-
+    
     this.element = document.createElement("div");
-
+    
     this.element.style.position = "absolute";
     this.element.style.width = `${this.width}px`;
     this.element.style.height = `${this.height}px`;
 
-    this.element.style.backgroundImage =
-      'url("assets/Pixel Art Bird 16x16/BirdSprite.png")';
-
-    this.element.style.backgroundPosition = "0px -160px";
+        this.element.style.backgroundPosition = "0px -160px";
     this.element.style.backgroundRepeat = "no-repeat";
     this.element.style.imageRendering = "pixelated";
 
@@ -94,8 +111,28 @@ class Bird {
   move() {
     this.left -= 3;
     this.element.style.left = `${this.left}px`;
+  
+  }
+}
+
+class Bird extends Animal{
+  constructor(gameScreen) {
+    super(gameScreen)
+
+    this.element.style.backgroundImage =
+      'url("assets/Pixel Art Bird 16x16/BirdSprite.png")';
+
+  }
+}
+
+class Fish extends Animal{
+  constructor(gameScreen) {
+    super(gameScreen);
+
+    this.element.style.backgroundImage =
+      'url("assets/Pixel Art Fish 16x16/FishSprite.png")';
   }
 }
 
 
-export {Obstacles, Cardboard, Satellite, Bird};
+export {Obstacles, Cardboard, Satellite, Bottle, Bird, Fish};

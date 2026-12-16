@@ -4,8 +4,8 @@ class Player {
     this.gameScreen = document.getElementById("game-screen");
     this.top = top;
     this.left = left;
-    this.width = 70;
-    this.height = 100;
+    this.width = 80;
+    this.height = 110;
     this.directionX = 0;
     this.directionY = 0;
     //Adds ship

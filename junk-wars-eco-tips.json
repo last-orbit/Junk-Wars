@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "description": "Playful Reduce, Reuse, and Recycle tips selected using the player's final Junk Wars score.",
+  "selection": {
+    "scoreField": "score",
+    "method": "Find the score band containing the final score, then randomly choose one message from that band's messages."
+  },
+  "scoreBands": [
+    {
+      "id": "rookie-recycler",
+      "minScore": 0,
+      "maxScore": 30,
+      "label": "Rookie Recycler",
+      "messages": [
+        {
+          "category": "Reduce",
+          "title": "The Reusable Revolution",
+          "text": "Swap your single-use water bottles for a reusable one. Your future self says: 'Thanks for not making me carry all that plastic!' and you'll look cool doing it. "
+        },
+        {
+          "category": "Reuse",
+          "title": "Box It Like You Mean It",
+          "text": "Turn an empty cardboard box into a desk organiser, storage bin, or very fancy cat castle. One box, many lives!"
+        },
+        {
+          "category": "Recycle",
+          "title": "Sort It Out!",
+          "text": "Give paper, glass, metal, and accepted plastics the right recycling bins. A quick check of your local sorting rules can save a lot of guesswork."
+        }
+      ]
+    },
+    {
+      "id": "trash-tactician",
+      "minScore": 31,
+      "maxScore": 90,
+      "label": "Trash Tactician",
+      "messages": [
+        {
+          "category": "Reduce",
+          "title": "Bag the Bag Habit",
+          "text": "Keep a foldable shopping bag by your keys or in your backpack. Future shopping trips: zero disposable-bag drama."
+        },
+        {
+          "category": "Reuse",
+          "title": "Jarassic Park",
+          "text": "Let no jar go extinct! Glass may shatter but you won't find micro plastics everywhere..."
+        },
+        {
+          "category": "Recycle",
+          "title": "Can You Dig It?",
+          "text": "Rinse and sort recyclable cans and bottles according to local rules. Aluminium can be recycled again and again when collected properly."
+        }
+      ]
+    },
+    {
+      "id": "planet-protector",
+      "minScore": 91,
+      "maxScore": null,
+      "label": "Planet Protector",
+      "messages": [
+        {
+          "category": "Reduce",
+          "title": "Buy Less, Choose Better",
+          "text": "Before buying something new, ask: can I borrow it, repair what I have, or find it second-hand? The planet loves a clever plot twist."
+        },
+        {
+          "category": "Reuse",
+          "title": "Mend It, Don't End It",
+          "text": "Sew a loose button, patch a small tear, or repair a favourite item. A little DIY can keep useful things out of the bin."
+        },
+        {
+          "category": "Recycle",
+          "title": "E-Waste Escape Plan",
+          "text": "Old batteries and electronics don't belong in ordinary household rubbish. Take them to an approved collection point so their materials can be recovered safely."
+        }
+      ]
+    }
+  ]
+}

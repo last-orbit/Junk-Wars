@@ -220,66 +220,58 @@ button:hover {
   margin-top: 10px;
 }
 
-/* #banner-text {
-  width: 100%;
-  background-color: rgba(238, 250, 4, 0.425);
-  height: 100px;
-  text-align: center;
-  display: none;
-  justify-content: center;
-  align-items: center;
-  font-size: 2rem;
-  animation: flash 1.2s steps(1, start) 10, fadeOut 3s ease 3s forwards;
-}
-
-#banner-text p {
-  font-size: 3.5rem;
-  text-transform: uppercase;
-
-  color: rgb(169, 3, 3);
-} */
-
+/* Overall controls container */
 .key-info {
   background-color: rgb(65, 81, 81);
-  display: flex !important;
-  /* animation: hide 5s;
-  animation:
-    flash 1s steps(1, start) 5,
-    fadeOut 3s ease 2.5s forwards; */
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
 }
 
-.key-info p{
-  background-color:white;
-  color:black;
-  padding:3px;
-  border-radius:3px
-  margin: auto;
-  flex-direction : row;
-
-}
-
-#ctrl-info span {
-  display: inline-flex;
-  height: 20px;
-  width: 25px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  margin: 0 3px;
-}
-
-#ctrl-info p {
+/* Individual control instructions */
+.key-info p {
   display: flex;
   align-items: center;
-  margin: auto 10px;
-  font-size: 0.8rem;
   justify-content: center;
-  border-radius:6px;
+  flex: 1;
+  min-width: 0;
+  height: 55px;
+  margin: 0;
+  padding: 5px;
+  gap: 8px;
+
+  background-color: white;
+  color: black;
+  border: 3px solid #252033;
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 #252033;
+
+  font-family: "pressStart";
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
+/* Keyboard key images */
+#ctrl-info span {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  image-rendering: pixelated;
+  margin: 0;
 }
 
 #space-bar {
   background-image: url("../assets/Control-keys/space-button-icon2.png");
   height: 45px !important;
-  width: 45px !important;
+  width: 40px !important;
 }
 
 #left-ctrl {
@@ -309,6 +301,13 @@ button:hover {
   color: rgba(181, 29, 29, 0.879);
   text-transform: uppercase;
   font-size: 2rem;
+}
+
+#game-end p {
+  line-height: 2rem;
+  width: 85%;
+  margin: 0 auto 20px auto;
+
 }
 
 #game-end button {

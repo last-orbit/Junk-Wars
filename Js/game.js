@@ -1,5 +1,6 @@
 import Player from "./player.js";
-import { Obstacles, Cardboard, Satellite, Bird } from "./obstacles.js";
+// Add Bird and Fish back to the import below when you want to use them in the game
+import { Cardboard, Satellite, Bottle} from "./obstacles.js";
 // import Projectile from "./projectile.js";
 import { didCollide } from "./utils.js/collision.js";
 
@@ -13,10 +14,11 @@ class Game {
     this.endScreen = document.getElementById("game-end");
     this.scoreElement = document.getElementById("Score");
     this.livesElement = document.getElementById("lives");
+    this.gameTip = document.getElementById("game-tip")
     this.player = new Player(250, 0, playerImage);
     this.height = 100;
     this.width = 100;
-    this.obstacle = [new Obstacles(this.gameScreen)];
+    this.obstacle = [];
     this.projectiles = [];
     //Game logic
     this.score = 0;
@@ -83,13 +85,23 @@ class Game {
     //   this.obstacle.push(new Obstacles(this.gameScreen));
     // }
 
+    if(this.frames % 140 === 0) {
+      this.obstacle.push(new Bottle(this.gameScreen));
+    }
+
     if (this.frames % 200 === 0) {
       this.obstacle.push(new Satellite(this.gameScreen));
     }
 
-    if (this.frames % 280 === 0) {
-      this.obstacle.push(new Bird(this.gameScreen));
-    }
+    // Uncomment to add birds to the game
+    // if (this.frames % 280 === 0) {
+    //   this.obstacle.push(new Bird(this.gameScreen));
+    // }
+
+    //Uncomment to add Fish to the game
+    // if (this.frames % 360 === 0) {
+    //   this.obstacle.push(new Fish(this.gameScreen));
+    // }
   }
 
   update() {
@@ -240,7 +252,7 @@ class Game {
     finalScoreElement.innerText = this.score;
     gameEndH1.innerText = "Too Easy!";
     gameEndP.innerText =
-      "You have successfully navigated through the trash field!";
+      "Thanks to you, Fjorn-II won't plunge into trash oblivion. You win the planet protector badge!";
   }
 
   gameOver() {
@@ -259,6 +271,13 @@ class Game {
     //Updating Score
     const finalScoreElement = document.getElementById("final-score");
     finalScoreElement.innerText = this.score;
+
+    if (this.score < 100) {
+      this.gameTip.innerText = "Swap your single-use water bottles for a reusable one. Your future self says: 'Thanks for not making me carry all that plastic!' and you'll look cool doing it. "
+     }
+    else {
+      this.gameTip.innerText = "Let no jar go extinct! Glass may shatter but you won't find micro plastics everywhere..."
+    }
   }
 }
 

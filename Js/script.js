@@ -8,9 +8,9 @@ window.onload = function () {
   const player1 = document.getElementById("player1");
   const player2 = document.getElementById("player2");
   const gameIntro = document.getElementById("game-intro");
-  const gameText = document.getElementById("game-text")
-  const gameContainer = document.getElementById("game-container")
-  const background = document.querySelector(".background")
+  const gameText = document.getElementById("game-text");
+  const gameContainer = document.getElementById("game-container");
+  const background = document.querySelector(".background");
   //Create an audio element for the game-intro
   const audioButton = document.getElementById("audio-symbol");
   let myGame;
@@ -49,8 +49,8 @@ window.onload = function () {
   nextButton.addEventListener("click", function () {
     // introSound.pause();
     // introSound.currentTime = 0;
-    gameIntro.style.display = "none"
-    gameText.style.display = "flex"
+    gameIntro.style.display = "none";
+    gameText.style.display = "flex";
   });
 
   startButton.addEventListener("click", function () {
@@ -64,12 +64,16 @@ window.onload = function () {
     window.location.reload();
   });
 
-const movementKeys = [
-  "ArrowRight", "KeyD",
-  "ArrowLeft", "KeyA",
-  "ArrowUp", "KeyW",
-  "ArrowDown", "KeyS"
-];
+  const movementKeys = [
+    "ArrowRight",
+    "KeyD",
+    "ArrowLeft",
+    "KeyA",
+    "ArrowUp",
+    "KeyW",
+    "ArrowDown",
+    "KeyS",
+  ];
 
   document.addEventListener("keydown", (event) => {
     if (!myGame) return;
@@ -99,9 +103,7 @@ const movementKeys = [
         const projectileLeft = myGame.player.left + 105;
         const projectileTop = myGame.player.top;
 
-        myGame.projectiles.push(
-          new Projectile(projectileLeft, projectileTop)
-        );
+        myGame.projectiles.push(new Projectile(projectileLeft, projectileTop));
 
         myGame.canFire = false;
 
@@ -134,29 +136,37 @@ const movementKeys = [
     let playerImage;
     let rotateImage1 = false;
     let rotateImage2 = false;
-    let backgroundImage
-    gameText.style.display = "none"
-
+    let backgroundImage;
 
     console.log("start game");
     if (player1.classList.contains("selected")) {
-      playerImage = "assets/Pixel_Vehicles_Sprites_v1.0/PNG/32x32/sea/submarine_yellow.png";
+      playerImage =
+        "assets/Pixel_Vehicles_Sprites_v1.0/PNG/32x32/sea/submarine_yellow.png";
       rotateImage1 = true;
       backgroundImage = "assets/Oceanbkg/Midground/Ocean2.png";
     } else if (player2.classList.contains("selected")) {
-      playerImage = "assets/Pixel_Vehicles_Sprites_v1.0/PNG/32x32/air/blimp.png";
+      playerImage =
+        "assets/Pixel_Vehicles_Sprites_v1.0/PNG/32x32/air/blimp.png";
       rotateImage2 = true;
-      backgroundImage = "assets/Backgrounds/Clouds/Clouds2/4.png"
-    } else {
-      playerImage = "assets/Pixel_Vehicles_Sprites_v1.0/PNG/32x32/sea/submarine_yellow.png";
-      backgroundImage = "assets/Oceanbkg/Midground/Ocean0.png";
-      rotateImage1 = true;
+      backgroundImage = "assets/Backgrounds/Clouds/Clouds2/4.png";
+    } else if (
+      !player1.classList.contains("selected") &&
+      !player2.classList.contains("selected")
+    ) {
+      alert("Please select a player before starting the game.");
+      console.log("No player selected — returning");
+      return;
     }
+    console.log("Passed player validation");
+    gameText.style.display = "none";
+
+    gameContainer.style.display = "block";
+    gameIntro.style.display = "none";
     myGame = new Game(playerImage);
 
     background.style.backgroundImage = `url("${backgroundImage}")`;
 
-    if (rotateImage1){
+    if (rotateImage1) {
       myGame.player.element.style.transform = "rotateY(180deg)";
       background.style.backgroundColor = "darkBlue";
     }
