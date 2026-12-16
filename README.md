@@ -1,11 +1,12 @@
 <img width="1470" height="717" alt="Screenshot 2026-10-21 at 22 13 54" src="https://res.cloudinary.com/diy45ayev/image/upload/v1797457591/Screenshot_2026-12-16_at_22.41.45_h2ze9f.png" />
+
 # Junk Wars 🌍♻️
 
-# Description 📕
+## Description 📕
 
 Junk Wars is a game where you control a small vehicle (either a blimp or submarine depending on location) and dodge obstacles. A sequel to a previous game of mine Space Wars, you earn points by shooting obstacles. The game ends either when you run out of lives or you last more than 90 seconds. If you lose all three lives you are taken to a game over screen and a message is displayed depending on your score. Each obstacle gives 4 points to your score.
 
-# Main Functionalities 🎮
+## Main Functionalities 🎮
 
 - Vehicles can move in all directions using either the arrow keys or the WASD keys on your keyboard.
 - The user can choose which location they would like to be at the start of the game.
@@ -16,14 +17,14 @@ Junk Wars is a game where you control a small vehicle (either a blimp or submari
 - The player starts with three lives and when they are out of lives, the game over screen will appear displaying a message depending on score
 - If the player last more than 90 seconds, they get to experience the game won screen.
 
-# Backlog Functionalities ⌨️
+## Backlog Functionalities ⌨️
 
 - Ensure that their are an increasing numbers of obstacles on the screen over time.
 - Add power-ups for the player periodically that would start from the right of the screen and which they could pick and obtain special abilities.
 - add an enemy class, that can shoot projectiles as well.
 - Add a boss that can shoot projectiles back while obstacles are still incoming.
 
-# Technologies Used 💻
+## Technologies Used 💻
 - HTML
 - CSS
 - JavaScript
@@ -32,16 +33,16 @@ Junk Wars is a game where you control a small vehicle (either a blimp or submari
 - JS Classes
 - JS Audio() and JS Image()
 
-# States 🌍
+## States 🌍
 - Start Screen
 - Text Screen
 - Game Screen
 - Game Over Screen
 
-# Links
+## Links
 
 -[Github repository Link](https://github.com/last-orbit/Junk-Wars)
 
 -[Deployment Link](https://last-orbit.github.io/Junk-Wars/)
 
-- [Honorable Mentions](itch.io) for all their game assets I used for the project
+-[Honorable Mentions](itch.io) for all their game assets I used for the project
