@@ -39,6 +39,12 @@ Junk Wars is a game where you control a small vehicle (either a blimp or submari
 - Game Screen
 - Game Over Screen
 
+## ScreenShots
+<img width="1470" height="717" alt="Screenshot 2026-10-21 at 22 13 54" src="https://res.cloudinary.com/diy45ayev/image/upload/v1797542557/Screenshot_2026-12-17_at_22.18.36_lhgsae.png" />
+<img width="1470" height="717" alt="Screenshot 2026-10-21 at 22 13 54" src="https://res.cloudinary.com/diy45ayev/image/upload/v1797542557/Screenshot_2026-12-17_at_22.18.50_dycgii.png" />
+<img width="1470" height="717" alt="Screenshot 2026-10-21 at 22 13 54" src="https://res.cloudinary.com/diy45ayev/image/upload/v1797542557/Screenshot_2026-12-17_at_22.19.22_ggv83c.png" />
+<img width="1470" height="717" alt="Screenshot 2026-10-21 at 22 13 54" src="https://res.cloudinary.com/diy45ayev/image/upload/v1797542557/Screenshot_2026-12-17_at_22.19.35_iuw3c8.png" />
+
 ## Links
 
 -[Github repository Link](https://github.com/last-orbit/Junk-Wars)
